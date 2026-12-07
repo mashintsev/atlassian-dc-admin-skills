@@ -73,7 +73,7 @@ The snapshot is one zip from a read-only ScriptRunner REST endpoint:
 2. As an administrator open `<baseUrl>/rest/scriptrunner/latest/custom/jiraConfigSnapshot`
    (`?exclude=<categories>`, `?skip=jsm,assets,scriptrunner,automation,drafts,options`).
 3. Copy `jira-config/instances.example.json` to `instances.json`, map your host to a folder name and run
-   `python .claude/skills/jira-config/scripts/unpack.py`.
+   `python jira-config/scripts/unpack.py`.
 
 What the zip holds: the Java API part (projects, schemes, workflows and drafts as XML, screens, fields,
 options, permission/notification/security schemes, global permissions, lookups) and, read over REST

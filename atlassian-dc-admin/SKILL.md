@@ -40,9 +40,8 @@ only proceeds on their click. You never see or answer that dialog.
 3. Give these commands a timeout of at least 150 s (Claude Code: Bash `timeout` 150000) — the dialog waits for the user.
 4. Exit 12 = the user declined: stop, change nothing else, ask what to do. Exit 13 = no dialog/terminal
    available: ask the user to run the printed command themselves. Never try to bypass the confirmation.
-5. `apply` reports `DONE`, `ALREADY-SATISFIED`, `FAILED` or `DRIFTED` per change (drifted = the target changed after approval; re-plan it). It exits 0 when every item is done or already satisfied, 5 when some drifted and none failed, 1 when any failed.
-   Outcomes are saved in the plan: `plan FILE` shows them and what remains, and a second `apply FILE` runs only the
-   remaining items. Read back and report what changed.
+5. `apply` reports `DONE`, `ALREADY-SATISFIED`, `FAILED` or `DRIFTED` per change (drifted = re-plan it). It exits 0 when all are done or already satisfied, 5 when some drifted and none failed, 1 when any failed.
+   Version-1 plans: `plan FILE` shows what remains; a second `apply FILE` runs only those items. Never replay a space workflow plan that already has outcomes; prepare a fresh plan (SPACE_WORKFLOWS.md). Read back and report what changed.
 6. `ALREADY-SATISFIED` from a write means its target state already holds: nothing is sent and no confirmation is asked.
    A `manual change` dry run (no REST path, e.g. screens) is never sent: give the user its link and
    values, then re-run the tool to verify.
@@ -52,7 +51,7 @@ only proceeds on their click. You never see or answer that dialog.
    Keep it to a few lines, list skipped/failed items separately, and write it in the user's language.
 
 Prefer reversible actions (deactivate/disable, archive) over delete. Say "irreversible" before deleting users, groups, fields, issues, versions, filters, pages or spaces.
-Never delete a custom field to undo a partly applied plan: re-run `apply` for the remaining items instead.
+Never delete a custom field to undo a partly applied version-1 plan: re-run `apply` for the remaining items instead.
 Active workflow edits land in its draft; `jira_publish_workflow_draft` is separate. Designer REST cannot read/compare rules; XML export/import: [WORKFLOW_XML.md](WORKFLOW_XML.md).
 ScriptRunner (Jira 10/11, SR 9/10) Script Root files (export, sync, push, pull) stay in local files: never print or summarize their content; warn they may hold credentials. Push deploys live code; see REFERENCE.md for sync.
 Page updates take `if_version`; `StaleVersion` (exit 5) means someone else edited it: re-read, never overwrite blindly.

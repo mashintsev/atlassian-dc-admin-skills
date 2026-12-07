@@ -91,7 +91,8 @@ Before any destructive or difficult-to-reverse operation, save an export or full
 - compare the issue before and after the event;
 - use a bounded issue set for jobs and handle element-level errors;
 - test partial failure and rerun behaviour;
-- do not treat a log line as proof of a Jira mutation; reread the Jira object.
+- do not treat a log line as proof of a Jira mutation; reread the Jira object;
+- Behaviours configuration, Script Field bindings, and Inline-to-File switches are not CLI writes. Confirm them on the Jira admin page or in a new snapshot. See the binding checks below.
 
 ### Assets and JSM portals
 
@@ -147,13 +148,15 @@ Use one of these statuses:
 Never turn “dry-run passed” into “the change works.” Those are different claims.
 
 
-For ScriptRunner binding changes, also verify the configuration slot rather than only the feature name:
+For ScriptRunner binding changes, verify the configuration slot rather than only the feature name. No CLI tool switches Inline to File.
 
-- inspect Behaviour Initialisers and field-level scripts separately;
-- treat each field, validator, condition, post-function, and Initialiser as an independent slot;
-- verify the actual Inline/File mode and scriptPath after reloading the Jira page;
-- do not interpret scriptPath=null without checking the feature schema: Database Picker and other non-Groovy configuration may use the same shape;
-- compare the original Inline source and the server ScriptRoot file by SHA-256 when the change is intended to be verbatim;
-- take a new snapshot after the change before counting remaining Inline slots;
-- keep refactoring, bug fixes, renaming, and script universalisation outside a verbatim migration;
-- record rollback data for the original source, mapping, method, enabled state, and binding.
+- `jira_push_scriptrunner_script` and `jira_sync_scriptrunner_scripts` upload Script Root file bytes and do not change the binding. A pushed file with the slot still Inline means the feature still runs the old script.
+- `jira_update_scriptrunner_item` changes only `disabled` (jobs, fragments, REST endpoints) and notes (jobs, listeners, fragments, REST endpoints). Script fields and resources are read-only. Mail Handler and Behaviours are unsupported.
+- Workflow conditions, validators, and post-functions are counts in designer REST. `jira_export_workflow_xml` and `jira_import_workflow_xml_draft` replace one whole draft after confirmation. That is not a single-slot switch, and it does not cover Behaviours or Script Fields. The CLI cannot create ScriptRunner registrations.
+- Switch Behaviours (field scripts and Initialisers separately), Script Fields, workflow conditions, validators, post-functions, fragments, jobs, listeners, and REST endpoints from Inline to File in the Jira UI.
+- After the UI save, reload the configuration page or unpack a new `jira-config` snapshot and read the actual Inline/File mode and scriptPath. `jira_get_scriptrunner_item` does not return scriptPath.
+- Do not interpret scriptPath=null without checking the feature schema: Database Picker and other non-Groovy configuration may use the same shape.
+- Compare the original Inline source and the server ScriptRoot file by SHA-256 when the change is intended to be verbatim (`jira_get_scriptrunner_script` or `jira_pull_scriptrunner_script`). A matching hash proves the file bytes, not the binding.
+- Take a new snapshot after the change before counting remaining Inline slots.
+- Keep refactoring, bug fixes, renaming, and script universalisation outside a verbatim migration.
+- Record rollback data for the original source, mapping, method, enabled state, and binding. Restoring Inline is a Jira UI step.

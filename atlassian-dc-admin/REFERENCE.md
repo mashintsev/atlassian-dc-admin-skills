@@ -404,9 +404,12 @@ Assets search defaults to 20 objects and previews 20 attributes; name `attribute
 - **Field descriptions in a field configuration** are prepared, not sent: Jira serves that admin form only after websudo
   re-authentication, which a token cannot pass. The dry run gives the edit link; re-running reports `ALREADY-SATISFIED`
   once the description was entered.
-- **Plans**: `apply` saves each item's outcome in the plan file; `plan FILE` shows them with a "remaining" count, and a
-  second `apply FILE` runs only items that are not done or already satisfied. `jira_add_field_to_screens --plan` adds one
-  item per placement.
+- **Plans**: a version-1 change plan saves each item's outcome in the plan file; `plan FILE` shows them with a
+  "remaining" count, and a second `apply FILE` runs only items that are not done or already satisfied.
+  `jira_add_field_to_screens --plan` adds one item per placement. A Confluence space workflow plan (version 2) is
+  different: never replay a plan that already has outcomes (`<plan>.outcomes.json`). Prepare a fresh plan with
+  `prepare-space-updates` and `previous_outcomes`, as in SPACE_WORKFLOWS.md. The CLI refuses that replay
+  ("prepare a fresh plan to retry safely").
 
 ## Codex
 

@@ -33,15 +33,15 @@ the ScriptRunner report and the Automation export.
    - `skip=jsm,assets,scriptrunner,automation,drafts,options` leaves out slow sections.
 2. Unpack (the instance is resolved from `baseUrl` inside the zip; without `--zip` the newest zip in Downloads/Desktop is used):
    ```
-   python ".claude/skills/jira-config/scripts/unpack.py"
-   python ".claude/skills/jira-config/scripts/unpack.py" --zip "<path>/jira-config-YYYYMMDD-HHMMSS.zip"
+   python "jira-config/scripts/unpack.py"
+   python "jira-config/scripts/unpack.py" --zip "<path>/jira-config-YYYYMMDD-HHMMSS.zip"
    ```
    The script replaces only `<instance>/jira-config/`, unpacks the embedded ScriptRunner report into
    `jira-config/scriptrunner/`, keeps the Automation export as `jira-config/automation-rules.json` and rebuilds the indexes.
 
 Rebuild only the indexes (for example after unpacking a ScriptRunner report by hand):
 ```
-python ".claude/skills/jira-config/scripts/build_indexes.py" --instance <instance>
+python "jira-config/scripts/build_indexes.py" --instance <instance>
 ```
 
 Tell the user the lines the scripts printed, including every `error` (objects the endpoint could not read).
